@@ -9,7 +9,7 @@ average_squares documentation
 This project calculates the weighted average of squares from input numbers and weights.
 
 
-.. toctree::
+.. toctree::``
    :maxdepth: 2
    :caption: Contents:
 
