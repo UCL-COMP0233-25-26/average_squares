@@ -13,3 +13,4 @@ This project calculates the weighted average of squares from input numbers and w
    :maxdepth: 2
    :caption: Contents:
 
+   docs/content/average-squares-docs

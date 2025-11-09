@@ -6,12 +6,11 @@
 average_squares documentation
 =============================
 
-Add your content using ``reStructuredText`` syntax. See the
-`reStructuredText <https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html>`_
-documentation for details.
+This project calculates the weighted average of squares from input numbers and weights.
 
 
 .. toctree::
    :maxdepth: 2
    :caption: Contents:
 
+   docs/content/average-squares-docs
