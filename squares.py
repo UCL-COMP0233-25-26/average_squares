@@ -31,7 +31,6 @@ def average_of_squares(list_of_numbers, list_of_weights=None):
     ]
     return sum(squares)/len(list_of_numbers)
 
-
 def convert_numbers(list_of_strings):
     """Convert a list of strings into numbers, ignoring whitespace.
     
