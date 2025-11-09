@@ -11,7 +11,7 @@ Welcome to average_square's documentation!
    :caption: Contents:
 
 
-
+    content/average-squares-docs
 Indices and tables
 ==================
 
