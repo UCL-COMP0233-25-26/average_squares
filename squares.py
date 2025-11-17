@@ -1,5 +1,7 @@
 """Computation of weighted average of squares."""
 
+import argparse
+
 
 def average_of_squares(list_of_numbers, list_of_weights=None):
     """ Return the weighted average of a list of values.
@@ -50,13 +52,36 @@ def convert_numbers(list_of_strings):
     return [float(number_string) for number_string in all_numbers]
 
 
+def read_numbers_from_file(file_path):
+    """Read a text file and convert its numeric contents into floats."""
+    with open(file_path, encoding="utf-8") as handle:
+        lines = handle.readlines()
+    return convert_numbers(lines)
+
+
 if __name__ == "__main__":
-    numbers_strings = ["1","2","4"]
-    weight_strings = ["1","1","1"]        
-    
-    numbers = convert_numbers(numbers_strings)
-    weights = convert_numbers(weight_strings)
-    
+    parser = argparse.ArgumentParser(
+        description="Compute the (optionally weighted) average of squares of given numbers."
+    )
+    parser.add_argument(
+        "numbers_file",
+        metavar="FILE_NUMBERS",
+        help="包含数字的文本文件路径（每行一个或以空白分隔），例如: numbers.txt",
+    )
+    parser.add_argument(
+        "--weights",
+        dest="weights_file",
+        metavar="FILE_WEIGHTS",
+        help="可选的权重文件路径（数量需与数字一致），例如: --weights weights.txt",
+    )
+
+    args = parser.parse_args()
+
+    numbers = read_numbers_from_file(args.numbers_file)
+    weights = (
+        read_numbers_from_file(args.weights_file) if args.weights_file else None
+    )
+
     result = average_of_squares(numbers, weights)
-    
+
     print(result)
