@@ -1,4 +1,6 @@
 from argparse import ArgumentParser
+import os
+
 """Computation of weighted average of squares."""
 
 
@@ -52,20 +54,25 @@ def convert_numbers(list_of_strings):
 
 def process():
     parser = ArgumentParser(description="Compute average of sqaures")
-    parser.add_argument("--numbers", "-n", type=str, help="list numbers separated by comma", required=True)
-    parser.add_argument("--weights", "-w", type=str, help="list weights separated by comma")
+    parser.add_argument("--numbers", "-n", type=str, help="read numbers from file in the same directory", required=True)
+    parser.add_argument("--weights", "-w", type=str, help="read weights from file in the same directory")
     arguments = parser.parse_args()
 
+    with open(arguments.numbers) as number_file:
+        numbers_strings = number_file.read()
+        
+    numbers_strings = numbers_strings.split(",")
+    numbers = convert_numbers(numbers_strings)
+
     if arguments.weights:
-        weights_strings = arguments.weights.split(",")
+        with open(arguments.weights) as weights_file:
+            weights_strings = weights_file.read()
+        weights_strings = weights_strings.split(",")
         weights = convert_numbers(weights_strings)
 
     else:
         weights = None
-
-    numbers_strings = arguments.numbers.split(",")
-
-    numbers = convert_numbers(numbers_strings)
+    
     result = average_of_squares(numbers, weights)
     
     print(result)
