@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sagittal_average"
+version = "0.1.0"
+description = "A package for computing weighted average of squares"
+authors = [{name = "chenfanghang", email = "ucapfch@ucl.ac.uk"}]
+
+[project.scripts]
+sagittal-average = "sagittal_average.squares:main"
+
+
+[tool.setuptools]
+packages = ["sagittal_average"]
+
