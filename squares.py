@@ -1,6 +1,5 @@
 """Computation of weighted average of squares."""
 
-
 def average_of_squares(list_of_numbers, list_of_weights=None):
     """ Return the weighted average of a list of values.
     
@@ -29,7 +28,7 @@ def average_of_squares(list_of_numbers, list_of_weights=None):
         for number, weight
         in zip(list_of_numbers, effective_weights)
     ]
-    return sum(squares)
+    return sum(squares) / len(effective_weights)
 
 
 def convert_numbers(list_of_strings):
@@ -38,7 +37,7 @@ def convert_numbers(list_of_strings):
     Example:
     --------
     >>> convert_numbers(["4", " 8 ", "15 16", " 23    42 "])
-    [4, 8, 15, 16]
+    [4, 8, 15, 16, 23, 42]
 
     """
     all_numbers = []
@@ -51,12 +50,25 @@ def convert_numbers(list_of_strings):
 
 
 if __name__ == "__main__":
-    numbers_strings = ["1","2","4"]
-    weight_strings = ["1","1","1"]        
-    
-    numbers = convert_numbers(numbers_strings)
-    weights = convert_numbers(weight_strings)
-    
+
+    from argparse import ArgumentParser
+
+    parser = ArgumentParser(description="Compute weighted average of squares")
+
+    parser.add_argument('filename', nargs=1, help="List of numbers (whitespace allowed)")
+    parser.add_argument("--weights", "-w", nargs=1, help="List of weights (whitespace allowed)")
+    #parser.add_argument("--weights", "-w", nargs='+',)
+    args = parser.parse_args()
+
+    with open(args.filename[0],'r') as file:
+        numbers = convert_numbers(file.readlines())
+
+
+    if args.weights is not None:
+        with open(args.weights[0], "r") as f:
+            weights = convert_numbers(f.readlines())
+    else:
+        weights = None
+        
     result = average_of_squares(numbers, weights)
-    
     print(result)
