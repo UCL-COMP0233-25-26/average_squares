@@ -1,4 +1,5 @@
 """Computation of weighted average of squares."""
+from argparse import ArgumentParser, Action
 
 
 def average_of_squares(list_of_numbers, list_of_weights=None):
@@ -51,12 +52,28 @@ def convert_numbers(list_of_strings):
 
 
 if __name__ == "__main__":
-    numbers_strings = ["1","2","4"]
+    """numbers_strings = ["1","2","4"]
     weight_strings = ["1","1","1"]        
     
     numbers = convert_numbers(numbers_strings)
     weights = convert_numbers(weight_strings)
     
-    result = average_of_squares(numbers, weights)
-    
-    print(result)
+    result = average_of_squares(numbers, weights)"""
+
+    parser = ArgumentParser(
+        description="Compute the weighted average of squares of a list of numbers."
+    )
+    parser.add_argument(
+        "numbers",
+        type=open,
+        help="Text file of a list of numbers (One number per line)."
+    )
+    parser.add_argument(
+        "--weights",
+        type=open,
+        help="Optional text file of a list of weights (One weight per line)."
+    )
+    arguments = parser.parse_args()
+    squares = convert_numbers(arguments.numbers.read().split("\n"))
+    weights = convert_numbers(arguments.weights.read().split("\n")) if arguments.weights else None
+    print(average_of_squares(squares, weights))
