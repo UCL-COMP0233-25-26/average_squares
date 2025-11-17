@@ -1,3 +1,4 @@
+from argparse import ArgumentParser
 """Computation of weighted average of squares."""
 
 
@@ -51,10 +52,15 @@ def convert_numbers(list_of_strings):
 
 
 if __name__ == "__main__":
+
+    parser = ArgumentParser(description="digit")
+    parser.add_argument('digit_one')
+    parser.add_argument('digit_two')
+    parser.add_argument('digit_three')
     numbers_strings = ["1","2","4"]
     weight_strings = ["1","1","1"]        
-    
-    numbers = convert_numbers(numbers_strings)
+    arguments = parser.parse_args()
+    numbers = convert_numbers((arguments.digit_one, arguments.digit_two, arguments.digit_three))
     weights = convert_numbers(weight_strings)
     
     result = average_of_squares(numbers, weights)
