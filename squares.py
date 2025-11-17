@@ -52,28 +52,35 @@ def convert_numbers(list_of_strings):
     return [float(number_string) for number_string in all_numbers]
 
 
+def read_numbers_from_file(file_path):
+    """Read a text file and convert its numeric contents into floats."""
+    with open(file_path, encoding="utf-8") as handle:
+        lines = handle.readlines()
+    return convert_numbers(lines)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description="Compute the (optionally weighted) average of squares of given numbers."
     )
     parser.add_argument(
-        "numbers",
-        metavar="NUMBER",
-        nargs="+",
-        help="要参与计算的数字（可以是浮点数），支持多个，例如: 3 4 5",
+        "numbers_file",
+        metavar="FILE_NUMBERS",
+        help="包含数字的文本文件路径（每行一个或以空白分隔），例如: numbers.txt",
     )
     parser.add_argument(
         "--weights",
-        metavar="WEIGHT",
-        nargs="+",
-        help="可选的权重列表，数量需与数字一致，例如: --weights 0.1 2 0.1",
+        dest="weights_file",
+        metavar="FILE_WEIGHTS",
+        help="可选的权重文件路径（数量需与数字一致），例如: --weights weights.txt",
     )
 
     args = parser.parse_args()
 
-    # argparse 得到的是字符串列表，复用已有的转换函数
-    numbers = convert_numbers(args.numbers)
-    weights = convert_numbers(args.weights) if args.weights else None
+    numbers = read_numbers_from_file(args.numbers_file)
+    weights = (
+        read_numbers_from_file(args.weights_file) if args.weights_file else None
+    )
 
     result = average_of_squares(numbers, weights)
 
