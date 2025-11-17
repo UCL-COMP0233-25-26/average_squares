@@ -1,5 +1,7 @@
 """Computation of weighted average of squares."""
 
+import argparse
+
 
 def average_of_squares(list_of_numbers, list_of_weights=None):
     """ Return the weighted average of a list of values.
@@ -51,12 +53,28 @@ def convert_numbers(list_of_strings):
 
 
 if __name__ == "__main__":
-    numbers_strings = ["1","2","4"]
-    weight_strings = ["1","1","1"]        
-    
-    numbers = convert_numbers(numbers_strings)
-    weights = convert_numbers(weight_strings)
-    
+    parser = argparse.ArgumentParser(
+        description="Compute the (optionally weighted) average of squares of given numbers."
+    )
+    parser.add_argument(
+        "numbers",
+        metavar="NUMBER",
+        nargs="+",
+        help="要参与计算的数字（可以是浮点数），支持多个，例如: 3 4 5",
+    )
+    parser.add_argument(
+        "--weights",
+        metavar="WEIGHT",
+        nargs="+",
+        help="可选的权重列表，数量需与数字一致，例如: --weights 0.1 2 0.1",
+    )
+
+    args = parser.parse_args()
+
+    # argparse 得到的是字符串列表，复用已有的转换函数
+    numbers = convert_numbers(args.numbers)
+    weights = convert_numbers(args.weights) if args.weights else None
+
     result = average_of_squares(numbers, weights)
-    
+
     print(result)
