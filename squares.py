@@ -51,12 +51,19 @@ def convert_numbers(list_of_strings):
 
 
 if __name__ == "__main__":
-    numbers_strings = ["1","2","4"]
-    weight_strings = ["1","1","1"]        
-    
-    numbers = convert_numbers(numbers_strings)
-    weights = convert_numbers(weight_strings)
-    
-    result = average_of_squares(numbers, weights)
-    
+    import argparse
+
+    parser = argparse.ArgumentParser(
+        description="Compute the average of squares for the given numbers."
+    )
+    parser.add_argument(
+        "numbers",
+        nargs="+",
+        help="Numbers to be squared (accepts whitespace-separated groups).",
+    )
+    args = parser.parse_args()
+
+    numbers = convert_numbers(args.numbers)
+    result = average_of_squares(numbers)
+
     print(result)
