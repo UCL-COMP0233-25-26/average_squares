@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+from argparse import ArgumentParser
 """Computation of weighted average of squares."""
 
 
@@ -29,7 +31,7 @@ def average_of_squares(list_of_numbers, list_of_weights=None):
         for number, weight
         in zip(list_of_numbers, effective_weights)
     ]
-    return sum(squares)
+    return sum(squares) / len(list_of_numbers)
 
 
 def convert_numbers(list_of_strings):
@@ -41,22 +43,48 @@ def convert_numbers(list_of_strings):
     [4, 8, 15, 16]
 
     """
-    all_numbers = []
-    for s in list_of_strings:
-        # Take each string in the list, split it into substrings separated by
-        # whitespace, and collect them into a single list...
-        all_numbers.extend([token.strip() for token in s.split()])
-    # ...then convert each substring into a number
-    return [float(number_string) for number_string in all_numbers]
-
-
-if __name__ == "__main__":
-    numbers_strings = ["1","2","4"]
-    weight_strings = ["1","1","1"]        
+    # all_numbers = []
+    # for s in list_of_strings:
+    #     # Take each string in the list, split it into substrings separated by
+    #     # whitespace, and collect them into a single list...
+    all_numbers = [int(token) 
+                   for s in list_of_strings  
+                   for token in s.split()]     
     
-    numbers = convert_numbers(numbers_strings)
-    weights = convert_numbers(weight_strings)
+    return all_numbers[:len(list_of_strings)]
+
+def read_numbers_from_file(filename):
+    """Read numbers from a file and return as a list of floats
+    
+    The file should contain numbers separated by spaces or newlines.
+    """
+    with open(filename, 'r') as f:
+        content = f.read()
+        # Split by whitespace (spaces, tabs, newlines)
+        number_strings = content.split()
+        return convert_numbers(number_strings)
+
+def process():
+    parser = ArgumentParser(description="Average of squares")
+    
+    # Positional argument for numbers file
+    parser.add_argument('file_numbers', 
+                        help="Text file containing list of numbers")
+    
+    # Optional argument for weights file
+    parser.add_argument('-w', '--weights', 
+                        help="Text file containing list of weights (optional)")
+    
+    arguments = parser.parse_args()
+    
+    # Read numbers from file
+    numbers = read_numbers_from_file(arguments.file_numbers)
+    
+    # Read weights from file if provided
+    weights = read_numbers_from_file(arguments.weights) if arguments.weights else None
     
     result = average_of_squares(numbers, weights)
-    
     print(result)
+
+if __name__ == "__main__":
+    process()
