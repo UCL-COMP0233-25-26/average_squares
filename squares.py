@@ -1,3 +1,4 @@
+from argparse import ArgumentParser
 """Computation of weighted average of squares."""
 
 
@@ -49,13 +50,22 @@ def convert_numbers(list_of_strings):
     return [float(number_string) for number_string in all_numbers]
 
 
-if __name__ == "__main__":
-    numbers_strings = ["1","2","4"]
-    weight_strings = ["1","3","2"]        
+def process():
+    parser = ArgumentParser(description="Compute average of sqaures")
+    parser.add_argument("--numbers", "-n", type=str, help="list numbers separated by comma")
+    arguments = parser.parse_args()
+
+    numbers_strings = arguments.numbers.split(",")
+
+    # numbers_strings = ["1","2","4"]
+    weights = None
     
     numbers = convert_numbers(numbers_strings)
-    weights = convert_numbers(weight_strings)
+    # weights = convert_numbers(weight_strings)
     
     result = average_of_squares(numbers, weights)
     
     print(result)
+
+if __name__ == "__main__":
+   process()
