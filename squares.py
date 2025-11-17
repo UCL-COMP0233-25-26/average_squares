@@ -52,17 +52,20 @@ def convert_numbers(list_of_strings):
 
 def process():
     parser = ArgumentParser(description="Compute average of sqaures")
-    parser.add_argument("--numbers", "-n", type=str, help="list numbers separated by comma")
+    parser.add_argument("--numbers", "-n", type=str, help="list numbers separated by comma", required=True)
+    parser.add_argument("--weights", "-w", type=str, help="list weights separated by comma")
     arguments = parser.parse_args()
+
+    if arguments.weights:
+        weights_strings = arguments.weights.split(",")
+        weights = convert_numbers(weights_strings)
+
+    else:
+        weights = None
 
     numbers_strings = arguments.numbers.split(",")
 
-    # numbers_strings = ["1","2","4"]
-    weights = None
-    
     numbers = convert_numbers(numbers_strings)
-    # weights = convert_numbers(weight_strings)
-    
     result = average_of_squares(numbers, weights)
     
     print(result)
