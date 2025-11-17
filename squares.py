@@ -68,16 +68,29 @@ def parse_args():
         ),
     )
 
+    parser.add_argument(
+        "--weights",
+        nargs="+",   # give one or more value like 0.1 0.2 0.1
+        help=(
+            "Optional weights for the numbers. "
+            "Must have the same count as numbers. "
+            "Whitespace inside a string is allowed, e.g. '0.1 0.2 0.3'."
+        ),
+    )
+
     return parser.parse_args()
 
 
 
 if __name__ == "__main__":
     args = parse_args()    
-    
+
     numbers = convert_numbers(args.numbers)
-    weights = None
+    
+    if args.weights is None:
+        weights = None
+    else:
+        weights = convert_numbers(args.weights)
     
     result = average_of_squares(numbers, weights)
-    
     print(result)
