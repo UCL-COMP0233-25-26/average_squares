@@ -61,11 +61,18 @@ if __name__ == "__main__":
         nargs="+",
         help="List of numbers (whitespace allowed)",
     )
+    parser.add_argument(
+        "--weights",
+        metavar="W",
+        type=str,
+        nargs="+",
+        help="List of weights (whitespace allowed)",
+    )
     args=parser.parse_args()
-    weight_strings = ["1","1","1"]        
+            
     
     numbers = convert_numbers(args.numbers)
-    weights = convert_numbers(weight_strings)
+    weights = convert_numbers(args.weights)
     
     result = average_of_squares(numbers, weights)
     
