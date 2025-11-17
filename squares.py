@@ -56,26 +56,20 @@ def convert_numbers(list_of_strings):
 def parse_args():
     """Parse command-line arguments for squares.py."""
     parser = argparse.ArgumentParser(
-        description="Compute the (weighted) average of the squares of some numbers."
+        description=("Compute the (weighted) average of the squares of some numbers."
+                    "read from text files."
+        )
     )
 
     parser.add_argument(
-        "numbers",
-        nargs="+",  # numbers can be one or more
-        help=(
-            "Numbers whose squared (weighted) average will be computed. "
-            "Whitespace inside a string is allowed, e.g. '1 2 3'."
-        ),
+        "numbers_file",
+        help="Path to a text file containing the numbers (one or more per line).",
     )
 
     parser.add_argument(
         "--weights",
-        nargs="+",   # give one or more value like 0.1 0.2 0.1
-        help=(
-            "Optional weights for the numbers. "
-            "Must have the same count as numbers. "
-            "Whitespace inside a string is allowed, e.g. '0.1 0.2 0.3'."
-        ),
+        dest="weights_file",
+        help="Optional path to a text file containing the weights.",
     )
 
     return parser.parse_args()
@@ -85,12 +79,17 @@ def parse_args():
 if __name__ == "__main__":
     args = parse_args()    
 
-    numbers = convert_numbers(args.numbers)
-    
-    if args.weights is None:
+    with open(args.numbers_file, "r") as f_numbers:
+        number_strings = f_numbers.readlines()
+    numbers = convert_numbers(number_strings)
+
+
+    if args.weights_file is None:
         weights = None
     else:
-        weights = convert_numbers(args.weights)
+        with open(args.weights_file, "r") as f_weights:
+            weight_strings = f_weights.readlines()
+        weights = convert_numbers(weight_strings)
     
     result = average_of_squares(numbers, weights)
     print(result)
