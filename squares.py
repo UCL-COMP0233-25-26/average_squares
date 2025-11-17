@@ -50,19 +50,25 @@ def convert_numbers(list_of_strings):
     # ...then convert each substring into a number
     return [float(number_string) for number_string in all_numbers]
 
+def read_file(file):
+    myfile = open(file)
+    myfile.seek(0)
+    first = myfile.readline() # digits 
+    list_values = [float(x) for x in first.split()]
+    return list_values
 
 if __name__ == "__main__":
 
     parser = ArgumentParser(description="digit")
-    parser.add_argument('digit_one')
-    parser.add_argument('digit_two')
-    parser.add_argument('digit_three')
-    numbers_strings = ["1","2","4"]
-    weight_strings = ["1","1","1"]        
+
+    parser.add_argument('file_digits', type=str, help='File of digits')
+    parser.add_argument('--file_weights', type=str, help='File of weights')        
     arguments = parser.parse_args()
-    numbers = convert_numbers((arguments.digit_one, arguments.digit_two, arguments.digit_three))
-    weights = convert_numbers(weight_strings)
-    
-    result = average_of_squares(numbers, weights)
+    digits = read_file(arguments.file_digits)
+    if arguments.file_weights == True:
+        weights = read_file(arguments.file_weights)
+    else:
+        weights = [1.0, 1.0, 1.0]
+    result = average_of_squares(digits, weights)
     
     print(result)
